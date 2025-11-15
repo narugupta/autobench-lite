@@ -1,0 +1,26 @@
+{
+  "title": "AutoBench-Lite Dashboard",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Total Runs (Success)",
+      "targets": [
+        {"expr": "sum(autobench_runs_total{status='success'})"}
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Total Runs (Failed)",
+      "targets": [
+        {"expr": "sum(autobench_runs_total{status='failed'})"}
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Run Duration (per Rule)",
+      "targets": [
+        {"expr": "autobench_run_duration_seconds_sum / autobench_run_duration_seconds_count"}
+      ]
+    }
+  ]
+}

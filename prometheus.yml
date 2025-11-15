@@ -1,0 +1,7 @@
+global:
+  scrape_interval: 10s
+
+scrape_configs:
+  - job_name: "autobench_orchestrator"
+    static_configs:
+      - targets: ["autobench-lite-orchestrator:8000"]

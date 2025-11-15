@@ -1,0 +1,9 @@
+aiohttp==3.9.5
+prometheus_client==0.21.0
+docker==7.0.0
+PyYAML==6.0.2
+aiosqlite==0.20.0
+watchdog==4.0.1
+SQLAlchemy==2.0.32
+requests==2.31.0        # ✅ downgrade to stable version
+requests-unixsocket==0.3.0

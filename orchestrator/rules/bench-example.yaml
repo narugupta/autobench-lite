@@ -1,0 +1,12 @@
+id: bench-example
+image: alpine:latest
+cmd: ["sh", "-c", "echo Hello from AutoBench-Lite && sleep 2"]
+timeout_seconds: 30
+
+retry:
+  max_attempts: 2
+  backoff_seconds: 3
+
+resources:
+  mem_limit: 64m
+  cpu_shares: 128

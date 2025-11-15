@@ -1,0 +1,46 @@
+version: "3.8"
+
+services:
+  autobench-lite-orchestrator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: autobench-lite-orchestrator:latest
+    container_name: autobench-lite-orchestrator
+    environment:
+      - FLASK_ENV=production
+      - METRICS_PORT=8000
+    volumes:
+      - ./orchestrator/rules:/app/orchestrator/rules
+      - ./orchestrator/db:/app/orchestrator/db
+      - ./data/watch:/app/watch
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - "8080:8080"   # API
+      - "8000:8000"   # Prometheus metrics
+    restart: always
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: autobench-lite-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    restart: always
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: autobench-lite-grafana
+    depends_on:
+      - prometheus
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana-storage:/var/lib/grafana
+    restart: always
+
+volumes:
+  grafana-storage:
